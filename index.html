@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes devis · Bénin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#152f37;font:15px/1.45 system-ui,sans-serif}main,article{width:min(960px,94%);margin:28px auto}header,section,aside,dialog{border-radius:18px;padding:24px;background:white;border:1px solid #e4e3da}header,.flex,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#10383d;color:white;position:relative;overflow:hidden;border:none;padding:28px}header:before{content:"";position:absolute;inset:0 0 0 55%;background:repeating-radial-gradient(circle at 80% 130%,transparent 0 12px,#eec89444 13px 14px);mask-image:linear-gradient(90deg,transparent,black);pointer-events:none}header>*{position:relative}.grow{flex:1;min-width:0;overflow-wrap:anywhere}#logo{width:72px;height:72px;background:#ffce80;border-radius:16px;display:grid;place-items:center;overflow:hidden}#logo img{min-height:0;min-width:0;width:100%;height:100%;object-fit:contain;background:white}h1,h2,p{margin:0}h1{font: bold 36px Georgia}h2{font-size:19px;margin-bottom:16px}header strong{font-size:22px}#info{color:#d6e6df;font-size:14px;white-space:pre-line}a{color:inherit;margin-right:14px}nav{margin:24px 0;justify-content:space-between}button,select,input{font:inherit;color:inherit;border:1px solid #d5dcd9;background:white;padding:11px;border-radius:10px;min-width:0}button,select{cursor:pointer;font-weight:600;font-size:14px}button:hover{filter:brightness(.94)}header button{background:#21484c;border-color:#ffffff55}.primary{background:#106958;color:white;border-color:transparent}.layout{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:18px}section+section{margin-top:16px}label,small{display:block;font-size:13px;font-weight:600;color:#506469}input,select{width:100%;margin-top:5px;font-size:16px;font-weight:400}input:focus,select:focus{outline:2px solid #198572}input::placeholder{color:#818d91}.pair,.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row{grid-template-columns:2fr .72fr 1.2fr 36px;align-items:end;gap:9px;margin-bottom:14px}.row button{padding:10px 0;color:#ae4326;font-size:18px;background:#fcf3ef;border:none}.row small{grid-column:1/-1;text-align:right}#add{border:1px dashed #78a69d;color:#126655;background:#f3faf7;width:100%}aside{align-self:start;padding:0;overflow:hidden}.sum{background:#ffe5bb;padding:22px;color:#4c311b}.sum small{color:#774621;text-transform:uppercase;letter-spacing:1.5px}.sum b{font-size:29px;overflow-wrap:anywhere}.actions{padding:18px;display:grid;gap:12px}.actions button{width:100%}hr{width:100%;border:0;border-top:1px solid #ddd}#status{margin:12px 0;color:#55696a;font-size:13px}dialog{width:min(520px,95%);color:inherit}dialog::backdrop{background:#102f3699}dialog label,dialog .flex,#list button{margin-top:12px}#list button{width:100%;text-align:left;overflow-wrap:anywhere}article{display:none}svg{vertical-align:middle}button svg{margin-right:6px}#meta{margin-top:6px} 
+@media(max-width:790px){.layout{display:block}aside{margin-top:16px}main{margin:12px auto}header,section{padding:16px}#logo{width:52px;height:52px}header .grow{flex-basis:calc(100% - 70px)}header button{padding:8px;margin-left:auto}nav{margin:18px 0}h1{font-size:29px}.pair{grid-template-columns:1fr}.row{grid-template-columns:1fr 1.6fr 40px}.row label:first-child{grid-column:1/-1}.row+.row{border-top:1px solid #ddd;padding-top:12px}}
+@media print{@page{margin:16mm}body{background:white;font-size:11pt}main{width:100%;margin:0}main>*:not(header),button,dialog{display:none!important}header{background:white;color:#12383c;padding:0 0 18px;border-bottom:2px solid;border-radius:0}header:before{display:none}#info{color:inherit}#logo{print-color-adjust:exact}article{display:block;width:100%;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;margin:24px 0;table-layout:fixed}th,td{padding:9px 4px;border-bottom:1px solid #bbb;text-align:right;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left;width:40%}th:nth-child(2){width:12%}tr,h2{break-inside:avoid}article h2{text-align:right}}
+</style>
+<main>
+<header><div id="logo"></div><div class="grow"><strong id="brand"></strong><div id="info"></div><div id="social"></div></div><button id="edit">✎ Mon entreprise</button></header>
+<nav><div><h1>Devis</h1><small id="meta"></small></div><div class="flex"><button id="historyBtn">Historique</button><button id="fresh">＋ Nouveau</button></div></nav>
+<div class="layout"><div>
+<section><h2>Client</h2><div class="pair"><label>Nom du client<input id="client" pattern=".*\S.*" placeholder="Ex. Aïcha Dossou" required maxlength="120"></label><label>WhatsApp<input id="phone" type="tel" placeholder="+229 01 23 45 67 89"></label></div></section>
+<section><h2>Produits et services</h2><div id="rows"></div><button id="add">＋ Ajouter une ligne</button></section>
+</div><aside><div class="sum"><small>Total du devis</small><b id="total" aria-live="polite"></b></div>
+<div class="actions"><button id="save">Enregistrer le devis</button><button id="pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v8H6z"/></svg>Imprimer / PDF</button><hr>
+<label>Message WhatsApp<select id="kind"><option>Envoyer le devis</option><option>Relance de paiement</option></select></label><button class="primary" id="wa">Ouvrir WhatsApp ↗</button></div></aside></div>
+<p id="status" role="status"></p></main>
+<article id="paper"></article>
+<dialog id="company"><form id="profile"><h2>Mon entreprise</h2>
+<label>Nom de l’entreprise<input name="business" required maxlength="100" pattern=".*\S.*"></label>
+<label>Activité ou slogan<input name="activity"></label><label>Siège social<input name="address" placeholder="Rue, quartier, ville, Bénin"></label>
+<label>Adresse e-mail<input name="email" type="email"></label>
+<div class="pair"><label>Téléphone<input name="tel" type="tel"></label><label>Autre contact<input name="other" type="tel"></label></div>
+<div id="links"></div>
+<label>Logo (PNG, JPEG ou WebP)<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<button type="button" id="removeLogo">Retirer le logo</button>
+<div class="flex"><button type="button" id="cancel">Annuler</button><button class="primary">Enregistrer</button></div></form></dialog>
+<dialog id="past"><h2>20 derniers devis</h2><div id="list"></div><div class="flex"><button id="closeList">Fermer</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), money=n=>n.toLocaleString('fr-FR')+' FCFA', networks=['Facebook','Instagram','LinkedIn','TikTok'], key='devisBJ.v1';
+let state={company:{},history:[],counter:0},logo,amount,dirty=false;
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+function persist(msg='Brouillon enregistré sur cet appareil'){
+ try{localStorage.setItem(key,JSON.stringify(state));$('status').textContent=msg;return true}
+ catch{$('status').textContent='Sauvegarde impossible. Vérifiez l’espace et les autorisations du navigateur.';return false}
+}
+function blank(){return {id:'DEV-'+String(++state.counter).padStart(4,'0'),date:new Date().toLocaleDateString('fr-FR'),client:'',phone:'',items:[['','1','']]}}
+let d=state.draft||blank();
+function el(tag,parent,str){let e=document.createElement(tag);parent.append(e);e.textContent=str;return e}
+for(let n of networks){let i=el('input',el('label',$('links'),n),'');i.name=n;i.type='url';i.pattern='https?://.+';i.placeholder='https://…'}
+function branding(){
+ const c=state.company;
+ $('brand').textContent=c.business||'Votre entreprise';
+ $('info').textContent=c.business?[c.activity,c.address&&'Siège : '+c.address,[c.email,c.tel,c.other].filter(Boolean).join(' · ')].filter(Boolean).join('\n'):'Ajoutez votre logo et vos coordonnées';
+ $('logo').innerHTML='<svg width="85%" viewBox="0 0 64 64"><circle cx="32" cy="24" r="16" fill="#db5e37"/><path d="M4 45Q17 20 32 35T60 32V41Q46 56 30 42T4 54M8 57Q18 40 31 50T56 48V56H8" fill="#10383d"/></svg>';
+ if(c.logo){$('logo').replaceChildren();el('img',$('logo'),'').src=c.logo}
+ $('social').replaceChildren();
+ for(let n of networks)if(/^https?:\/\//i.test(c[n])){let a=el('a',$('social'),n);a.href=c[n];a.target='_blank';a.rel='noopener noreferrer'}
+}
+$('edit').onclick=()=>{let f=$('profile');f.reset();for(let i of f.elements)if(i.name)i.value=state.company[i.name]||'';logo=state.company.logo;$('company').showModal()};
+$('cancel').onclick=()=>$('company').close();
+$('removeLogo').onclick=()=>{logo='';$('file').value=''};
+$('profile').onsubmit=async e=>{
+ e.preventDefault();let c=Object.fromEntries(new FormData(e.target)),file=$('file').files[0];
+ if(file)try{let im=await createImageBitmap(file),canvas=document.createElement('canvas');canvas.width=canvas.height=256;let s=256/Math.max(im.width,im.height),w=im.width*s,h=im.height*s;canvas.getContext('2d').drawImage(im,(256-w)/2,(256-h)/2,w,h);logo=canvas.toDataURL()}catch{return alert('Image illisible. Choisissez un autre logo.')}
+ state.company={...c,logo};branding();persist('En-tête mis à jour');$('company').close()
+};
+function render(){
+ $('meta').textContent=d.id+'  ·  '+d.date;$('client').value=d.client;$('phone').value=d.phone;$('rows').replaceChildren();
+ d.items.forEach((item,j)=>{
+ let row=el('div',$('rows'),'');row.className='row';
+ ['Libellé','Qté','Prix unitaire (FCFA)'].forEach((name,k)=>{
+ let i=el('input',el('label',row,name),'');i.required=true;
+ if(k){i.type='number';i.min=k===1?'0.01':'0';i.step=k===1?'0.01':'1';i.max=k===1?'999999':'999999999';i.inputMode=k===1?'decimal':'numeric';i.placeholder='0'}else{i.placeholder='Produit ou service';i.pattern='.*\\S.*'}
+ i.value=item[k];i.oninput=()=>{item[k]=i.value;update()}
+ });
+ let b=el('button',row,'×');b.ariaLabel='Supprimer la ligne '+(j+1);b.onclick=()=>{d.items.splice(j,1);if(!d.items.length)d.items.push(['','1','']);render();update()};el('small',row,'')
+ });update(false)
+}
+const subtotal=([,q,p])=>Math.round(Math.round(Number(q)*100)*Number(p)/100);
+function update(change=true){
+ d.client=$('client').value;d.phone=$('phone').value;amount=0;
+ document.querySelectorAll('.row small').forEach((s,j)=>{let n=subtotal(d.items[j]);amount+=n;s.textContent=money(n)});
+ $('total').textContent=money(amount);state.draft=d;if(change){dirty=true;persist()}
+}
+$('client').oninput=$('phone').oninput=()=>update();
+$('add').onclick=()=>{d.items.push(['','1','']);render();update();$('rows').lastChild.querySelector('input').focus()};
+function archive(){
+ if(!state.company.business){$('edit').click();return false}
+ for(let i of document.querySelectorAll('main input'))if(!i.reportValidity())return false;
+ if(!d.client.trim()){alert('Indiquez le nom du client.');return false}
+ if(!Number.isSafeInteger(amount)){alert('Montant trop élevé.');return false}
+ state.history=[structuredClone(d),...state.history.filter(x=>x.id!==d.id)].slice(0,20);dirty=!persist(d.id+' enregistré dans l’historique');return true
+}
+$('save').onclick=archive;
+function switchDoc(doc){if(dirty&&!confirm('Remplacer le brouillon actuel ? Les modifications absentes de l’historique seront perdues.'))return;
+ d=doc||blank();dirty=false;render();persist();$('past').close()}
+$('fresh').onclick=()=>switchDoc();
+$('historyBtn').onclick=()=>{
+ $('list').textContent=state.history.length?'':'Aucun devis enregistré.';
+ for(let x of state.history)el('button',$('list'),x.id+' · '+x.date+' — '+x.client+' · '+money(x.items.reduce((a,i)=>a+subtotal(i),0))).onclick=()=>switchDoc(structuredClone(x));
+ $('past').showModal()
+};
+$('closeList').onclick=()=>$('past').close();
+function number(s){let n=s.replace(/[\s().-]/g,'').replace(/^(?:\+|00)?229/,'');return /^01\d{8}$/.test(n)?'229'+n:''}
+function message(){
+ let intro='Bonjour '+d.client.trim()+',\n\n',ref=d.id+' du '+d.date;
+ return intro+($('kind').selectedIndex?'Nous nous permettons de vous rappeler le règlement relatif au devis '+ref+' (montant du devis : '+money(amount)+'). Pourriez-vous nous confirmer la date de paiement prévue ? Si vous avez déjà effectué le règlement, merci de ne pas tenir compte de ce message.':'Voici notre devis '+ref+' :\n'+d.items.map(([l,q,p])=>'• '+l+' : '+q+' × '+money(+p)).join('\n')+'\nTotal : '+money(amount)+'\n\nNous restons à votre disposition pour toute précision.')+'\n\nMerci et bonne journée,\n'+state.company.business
+}
+$('wa').onclick=()=>{let n=number(d.phone);if(!n){alert('Saisissez un numéro béninois au format +229 01 XX XX XX XX.');$('phone').focus();return}if(archive())window.open('https://wa.me/'+n+'?text='+encodeURIComponent(message()),'_blank','noopener,noreferrer')};
+function prepare(){
+ let a=$('paper');a.replaceChildren();el('h1',a,'Devis '+d.id);el('p',a,'Émis le '+d.date);el('h3',a,'Client : '+d.client+'  '+d.phone);
+ let t=el('table',a,''),r=t.createTHead().insertRow();for(let s of ['Libellé','Qté','Prix unitaire','Montant'])el('th',r,s);
+ let body=t.createTBody();for(let i of d.items){let tr=body.insertRow();for(let v of [i[0],i[1],money(+i[2]),money(subtotal(i))])el('td',tr,v)}
+ el('h2',a,'Total : '+money(amount));el('p',a,'Merci pour votre confiance.')
+}
+window.onbeforeprint=prepare;
+$('pdf').onclick=()=>{if(archive()){prepare();window.print()}};
+branding();render();dirty=!!(d.client||d.phone||d.items[0][0])&&!state.history.some(x=>JSON.stringify(x)===JSON.stringify(d));
+</script></html>
+
